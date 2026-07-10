@@ -1,7 +1,8 @@
 // @ts-check
 
 import terser from '@rollup/plugin-terser';
-import typescript2 from 'rollup-plugin-typescript2';
+import { nodeResolve } from '@rollup/plugin-node-resolve';
+import typescript from '@rollup/plugin-typescript';
 import { dts } from 'rollup-plugin-dts';
 
 import pkg from './package.json' with { type: 'json' };
@@ -35,9 +36,11 @@ const globalsOutput = {
   globals: {
   '@bufbuild/protobuf': 'protobuf',
   '@bufbuild/protobuf/codegenv2': 'codegenv2',
+  '@noble/hashes/hmac.js': 'nobleHashesHmac',
+  '@noble/hashes/sha2.js': 'nobleHashesSha2',
+  '@noble/secp256k1': 'nobleSecp256k1',
   'bn.js': 'BN',
   'decimal.js': 'Decimal',
-  'secp256k1': 'secp256k1',
   'js-sha3': 'sha3',
   }
 }
@@ -51,7 +54,9 @@ const options = [{
       'js-sha3',
       'bn.js',
       'decimal.js',
-      'secp256k1',
+      '@noble/hashes/hmac.js',
+      '@noble/hashes/sha2.js',
+      '@noble/secp256k1',
       '@bufbuild/protobuf',
       '@bufbuild/protobuf/codegenv2',
     ],
@@ -89,11 +94,12 @@ const options = [{
       }),
     ],
     plugins: [
-      typescript2({
-        include: ["src/**/*.ts", "src/**/*.tsx"],
-        clean: true,
-        useTsconfigDeclarationDir: true,
-        tsconfig: './tsconfig.bundle.json',
+      nodeResolve({
+        extensions: ['.mjs', '.js', '.json', '.ts', '.tsx'],
+      }),
+      typescript({
+        include: ["**/*.ts", "**/*.tsx"],
+        tsconfig: './tsconfig.rollup.json',
       }),
     ],
   },

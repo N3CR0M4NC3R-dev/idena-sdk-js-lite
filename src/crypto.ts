@@ -1,6 +1,11 @@
 import sha3 from 'js-sha3';
+import * as secp256k1 from '@noble/secp256k1';
+import { hmac } from '@noble/hashes/hmac.js';
+import { sha256 } from '@noble/hashes/sha2.js';
 import { hexToUint8Array, toHexString } from './utils';
-import secp256k1 from 'secp256k1';
+
+secp256k1.hashes.hmacSha256 = (key, message) => hmac(sha256, key, message);
+secp256k1.hashes.sha256 = sha256;
 
 function getKeyArray(key: Uint8Array | number[] | string): Uint8Array {
   return typeof key === 'string' ? hexToUint8Array(key) : new Uint8Array(key);
@@ -10,7 +15,7 @@ export function privateKeyToPublicKey(
   key: Uint8Array | number[] | string,
   withPrefix = false,
 ) {
-  const pubKey = secp256k1.publicKeyCreate(getKeyArray(key), false);
+  const pubKey = secp256k1.getPublicKey(getKeyArray(key), false);
   return toHexString(pubKey, withPrefix);
 }
 
@@ -32,7 +37,7 @@ export function privateKeyToAddress(
     return '0x0000000000000000000000000000000000000000';
   }
 
-  const pubKey = secp256k1.publicKeyCreate(getKeyArray(key), false);
+  const pubKey = secp256k1.getPublicKey(getKeyArray(key), false);
 
   return publicKeyToAddress(pubKey, withPrefix);
 }
@@ -43,14 +48,18 @@ export function sender(
   withPrefix = true,
 ) {
   const hash = sha3.keccak_256.array(data);
-  const pubKey = secp256k1.ecdsaRecover(
-    new Uint8Array(signature).slice(0, -1),
-    Number(signature[signature.length - 1]),
+  const compactSignature = new Uint8Array(signature).slice(0, -1);
+  const recovery = Number(signature[signature.length - 1]);
+  const pubKey = secp256k1.recoverPublicKey(
+    new Uint8Array([recovery, ...compactSignature]),
     new Uint8Array(hash),
-    false,
+    { prehash: false },
   );
 
-  return publicKeyToAddress(pubKey, withPrefix);
+  return publicKeyToAddress(
+    secp256k1.Point.fromBytes(pubKey).toBytes(false),
+    withPrefix,
+  );
 }
 
 export function sign(
@@ -58,10 +67,15 @@ export function sign(
   key: Uint8Array | number[] | string,
 ): Uint8Array {
   const hash = sha3.keccak_256.array(data);
-  const { signature, recid } = secp256k1.ecdsaSign(
+  const signature = secp256k1.sign(
     new Uint8Array(hash),
     typeof key === 'string' ? hexToUint8Array(key) : new Uint8Array(key),
+    { format: 'recovered', prehash: false },
   );
+  const recovery = signature[0];
+  if (recovery === undefined) {
+    throw new Error('Failed to generate recoverable signature');
+  }
 
-  return new Uint8Array([...signature, recid]);
+  return new Uint8Array([...signature.slice(1), recovery]);
 }

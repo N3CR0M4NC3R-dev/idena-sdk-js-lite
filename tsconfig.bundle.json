@@ -3,6 +3,7 @@
   "compilerOptions": {
     // Transpilation settings.
     "module": "ESNext",
+    "rootDir": "./src",
     "target": "ES2020",
 
     // Output settings.

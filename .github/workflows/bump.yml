@@ -6,6 +6,14 @@ on:
       version:
         description: 'Semver type of new version (major / minor / patch)'
         required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
 
 jobs:
   bump-version:
@@ -13,35 +21,52 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v2
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
         with:
-          persist-credentials: false
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
         with:
-          node-version: '16'
+          node-version: 24.18.0
           cache: 'npm'
       - name: Install dependencies
-        uses: bahmutov/npm-install@v1
+        run: npm ci
 
       - name: Setup Git
         run: |
-          git config --local user.name 'ridenaio'
-          git config --local user.email 'r@idena.io'
-
-      - name: Install packages
-        run: npm ci
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
       - name: Update docs
         run: npm run update-docs
 
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
+
+      - name: Dependency signature audit
+        run: npm audit signatures
+
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+
       - name: Bump version
-        run: npm version ${{ github.event.inputs.version }}
+        env:
+          VERSION_TYPE: ${{ github.event.inputs.version }}
+        run: |
+          case "${VERSION_TYPE}" in
+            major|minor|patch) ;;
+            *)
+              echo "Unsupported version bump: ${VERSION_TYPE}" >&2
+              exit 1
+              ;;
+          esac
+          npm version "${VERSION_TYPE}"
 
       - name: Push changes
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: master
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: git push --follow-tags origin "HEAD:${REF_NAME}"
