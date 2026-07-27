@@ -1,5 +1,5 @@
-import type { GenFile, GenMessage } from '@bufbuild/protobuf/codegenv2';
-import type { Message } from '@bufbuild/protobuf';
+import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file models.proto.
  */
@@ -7,7 +7,7 @@ export declare const file_models: GenFile;
 /**
  * @generated from message models.ProtoTransaction
  */
-export type ProtoTransaction = Message<'models.ProtoTransaction'> & {
+export type ProtoTransaction = Message<"models.ProtoTransaction"> & {
     /**
      * @generated from field: models.ProtoTransaction.Data data = 1;
      */
@@ -29,7 +29,7 @@ export declare const ProtoTransactionSchema: GenMessage<ProtoTransaction>;
 /**
  * @generated from message models.ProtoTransaction.Data
  */
-export type ProtoTransaction_Data = Message<'models.ProtoTransaction.Data'> & {
+export type ProtoTransaction_Data = Message<"models.ProtoTransaction.Data"> & {
     /**
      * @generated from field: uint32 nonce = 1;
      */
@@ -69,9 +69,23 @@ export type ProtoTransaction_Data = Message<'models.ProtoTransaction.Data'> & {
  */
 export declare const ProtoTransaction_DataSchema: GenMessage<ProtoTransaction_Data>;
 /**
+ * @generated from message models.ProtoBlockBody
+ */
+export type ProtoBlockBody = Message<"models.ProtoBlockBody"> & {
+    /**
+     * @generated from field: repeated models.ProtoTransaction transactions = 1;
+     */
+    transactions: ProtoTransaction[];
+};
+/**
+ * Describes the message models.ProtoBlockBody.
+ * Use `create(ProtoBlockBodySchema)` to create a new message.
+ */
+export declare const ProtoBlockBodySchema: GenMessage<ProtoBlockBody>;
+/**
  * @generated from message models.ProtoFlipPrivateKeys
  */
-export type ProtoFlipPrivateKeys = Message<'models.ProtoFlipPrivateKeys'> & {
+export type ProtoFlipPrivateKeys = Message<"models.ProtoFlipPrivateKeys"> & {
     /**
      * @generated from field: repeated bytes keys = 1;
      */
@@ -85,7 +99,7 @@ export declare const ProtoFlipPrivateKeysSchema: GenMessage<ProtoFlipPrivateKeys
 /**
  * @generated from message models.ProtoPrivateFlipKeysPackage
  */
-export type ProtoPrivateFlipKeysPackage = Message<'models.ProtoPrivateFlipKeysPackage'> & {
+export type ProtoPrivateFlipKeysPackage = Message<"models.ProtoPrivateFlipKeysPackage"> & {
     /**
      * @generated from field: models.ProtoPrivateFlipKeysPackage.Data data = 1;
      */
@@ -103,7 +117,7 @@ export declare const ProtoPrivateFlipKeysPackageSchema: GenMessage<ProtoPrivateF
 /**
  * @generated from message models.ProtoPrivateFlipKeysPackage.Data
  */
-export type ProtoPrivateFlipKeysPackage_Data = Message<'models.ProtoPrivateFlipKeysPackage.Data'> & {
+export type ProtoPrivateFlipKeysPackage_Data = Message<"models.ProtoPrivateFlipKeysPackage.Data"> & {
     /**
      * @generated from field: bytes package = 1;
      */
@@ -121,7 +135,7 @@ export declare const ProtoPrivateFlipKeysPackage_DataSchema: GenMessage<ProtoPri
 /**
  * @generated from message models.ProtoFlipKey
  */
-export type ProtoFlipKey = Message<'models.ProtoFlipKey'> & {
+export type ProtoFlipKey = Message<"models.ProtoFlipKey"> & {
     /**
      * @generated from field: models.ProtoFlipKey.Data data = 1;
      */
@@ -139,7 +153,7 @@ export declare const ProtoFlipKeySchema: GenMessage<ProtoFlipKey>;
 /**
  * @generated from message models.ProtoFlipKey.Data
  */
-export type ProtoFlipKey_Data = Message<'models.ProtoFlipKey.Data'> & {
+export type ProtoFlipKey_Data = Message<"models.ProtoFlipKey.Data"> & {
     /**
      * @generated from field: bytes key = 1;
      */
@@ -157,7 +171,7 @@ export declare const ProtoFlipKey_DataSchema: GenMessage<ProtoFlipKey_Data>;
 /**
  * @generated from message models.ProtoShortAnswerAttachment
  */
-export type ProtoShortAnswerAttachment = Message<'models.ProtoShortAnswerAttachment'> & {
+export type ProtoShortAnswerAttachment = Message<"models.ProtoShortAnswerAttachment"> & {
     /**
      * @generated from field: bytes answers = 1;
      */
@@ -179,7 +193,7 @@ export declare const ProtoShortAnswerAttachmentSchema: GenMessage<ProtoShortAnsw
 /**
  * @generated from message models.ProtoLongAnswerAttachment
  */
-export type ProtoLongAnswerAttachment = Message<'models.ProtoLongAnswerAttachment'> & {
+export type ProtoLongAnswerAttachment = Message<"models.ProtoLongAnswerAttachment"> & {
     /**
      * @generated from field: bytes answers = 1;
      */
@@ -205,7 +219,7 @@ export declare const ProtoLongAnswerAttachmentSchema: GenMessage<ProtoLongAnswer
 /**
  * @generated from message models.ProtoIpfsFlip
  */
-export type ProtoIpfsFlip = Message<'models.ProtoIpfsFlip'> & {
+export type ProtoIpfsFlip = Message<"models.ProtoIpfsFlip"> & {
     /**
      * @generated from field: bytes pubKey = 1;
      */
@@ -227,7 +241,7 @@ export declare const ProtoIpfsFlipSchema: GenMessage<ProtoIpfsFlip>;
 /**
  * @generated from message models.ProtoFlipSubmitAttachment
  */
-export type ProtoFlipSubmitAttachment = Message<'models.ProtoFlipSubmitAttachment'> & {
+export type ProtoFlipSubmitAttachment = Message<"models.ProtoFlipSubmitAttachment"> & {
     /**
      * @generated from field: bytes cid = 1;
      */
@@ -245,7 +259,7 @@ export declare const ProtoFlipSubmitAttachmentSchema: GenMessage<ProtoFlipSubmit
 /**
  * @generated from message models.ProtoDeleteFlipAttachment
  */
-export type ProtoDeleteFlipAttachment = Message<'models.ProtoDeleteFlipAttachment'> & {
+export type ProtoDeleteFlipAttachment = Message<"models.ProtoDeleteFlipAttachment"> & {
     /**
      * @generated from field: bytes cid = 1;
      */
@@ -259,7 +273,7 @@ export declare const ProtoDeleteFlipAttachmentSchema: GenMessage<ProtoDeleteFlip
 /**
  * @generated from message models.ProtoOnlineStatusAttachment
  */
-export type ProtoOnlineStatusAttachment = Message<'models.ProtoOnlineStatusAttachment'> & {
+export type ProtoOnlineStatusAttachment = Message<"models.ProtoOnlineStatusAttachment"> & {
     /**
      * @generated from field: bool online = 1;
      */
@@ -273,7 +287,7 @@ export declare const ProtoOnlineStatusAttachmentSchema: GenMessage<ProtoOnlineSt
 /**
  * @generated from message models.ProtoDeployContractAttachment
  */
-export type ProtoDeployContractAttachment = Message<'models.ProtoDeployContractAttachment'> & {
+export type ProtoDeployContractAttachment = Message<"models.ProtoDeployContractAttachment"> & {
     /**
      * @generated from field: bytes CodeHash = 1;
      */
@@ -295,7 +309,7 @@ export declare const ProtoDeployContractAttachmentSchema: GenMessage<ProtoDeploy
 /**
  * @generated from message models.ProtoCallContractAttachment
  */
-export type ProtoCallContractAttachment = Message<'models.ProtoCallContractAttachment'> & {
+export type ProtoCallContractAttachment = Message<"models.ProtoCallContractAttachment"> & {
     /**
      * @generated from field: string method = 1;
      */
@@ -317,7 +331,7 @@ export declare const ProtoCallContractAttachmentSchema: GenMessage<ProtoCallCont
 /**
  * @generated from message models.ProtoTerminateContractAttachment
  */
-export type ProtoTerminateContractAttachment = Message<'models.ProtoTerminateContractAttachment'> & {
+export type ProtoTerminateContractAttachment = Message<"models.ProtoTerminateContractAttachment"> & {
     /**
      * @generated from field: repeated bytes args = 1;
      */
@@ -335,7 +349,7 @@ export declare const ProtoTerminateContractAttachmentSchema: GenMessage<ProtoTer
 /**
  * @generated from message models.ProtoProfile
  */
-export type ProtoProfile = Message<'models.ProtoProfile'> & {
+export type ProtoProfile = Message<"models.ProtoProfile"> & {
     /**
      * @generated from field: repeated models.ProtoProfile.ProtoProfileAd ads = 1;
      */
@@ -349,7 +363,7 @@ export declare const ProtoProfileSchema: GenMessage<ProtoProfile>;
 /**
  * @generated from message models.ProtoProfile.ProtoProfileAd
  */
-export type ProtoProfile_ProtoProfileAd = Message<'models.ProtoProfile.ProtoProfileAd'> & {
+export type ProtoProfile_ProtoProfileAd = Message<"models.ProtoProfile.ProtoProfileAd"> & {
     /**
      * @generated from field: string cid = 1;
      */
@@ -375,7 +389,7 @@ export declare const ProtoProfile_ProtoProfileAdSchema: GenMessage<ProtoProfile_
 /**
  * @generated from message models.ProtoAd
  */
-export type ProtoAd = Message<'models.ProtoAd'> & {
+export type ProtoAd = Message<"models.ProtoAd"> & {
     /**
      * @generated from field: string title = 1;
      */
@@ -413,7 +427,7 @@ export declare const ProtoAdSchema: GenMessage<ProtoAd>;
 /**
  * @generated from message models.ProtoAdVotingParams
  */
-export type ProtoAdVotingParams = Message<'models.ProtoAdVotingParams'> & {
+export type ProtoAdVotingParams = Message<"models.ProtoAdVotingParams"> & {
     /**
      * @generated from field: uint32 votingDuration = 1;
      */
@@ -439,7 +453,7 @@ export declare const ProtoAdVotingParamsSchema: GenMessage<ProtoAdVotingParams>;
 /**
  * @generated from message models.ProtoAdTarget
  */
-export type ProtoAdTarget = Message<'models.ProtoAdTarget'> & {
+export type ProtoAdTarget = Message<"models.ProtoAdTarget"> & {
     /**
      * @generated from field: string language = 1;
      */
@@ -465,7 +479,7 @@ export declare const ProtoAdTargetSchema: GenMessage<ProtoAdTarget>;
 /**
  * @generated from message models.ProtoAdBurnKey
  */
-export type ProtoAdBurnKey = Message<'models.ProtoAdBurnKey'> & {
+export type ProtoAdBurnKey = Message<"models.ProtoAdBurnKey"> & {
     /**
      * @generated from field: string cid = 1;
      */
@@ -483,7 +497,7 @@ export declare const ProtoAdBurnKeySchema: GenMessage<ProtoAdBurnKey>;
 /**
  * @generated from message models.ProtoStoreToIpfsAttachment
  */
-export type ProtoStoreToIpfsAttachment = Message<'models.ProtoStoreToIpfsAttachment'> & {
+export type ProtoStoreToIpfsAttachment = Message<"models.ProtoStoreToIpfsAttachment"> & {
     /**
      * @generated from field: bytes cid = 1;
      */
@@ -501,7 +515,7 @@ export declare const ProtoStoreToIpfsAttachmentSchema: GenMessage<ProtoStoreToIp
 /**
  * @generated from message models.ProtoChangeProfileAttachment
  */
-export type ProtoChangeProfileAttachment = Message<'models.ProtoChangeProfileAttachment'> & {
+export type ProtoChangeProfileAttachment = Message<"models.ProtoChangeProfileAttachment"> & {
     /**
      * @generated from field: bytes cid = 1;
      */
@@ -515,7 +529,7 @@ export declare const ProtoChangeProfileAttachmentSchema: GenMessage<ProtoChangeP
 /**
  * @generated from message models.ProtoBurnAttachment
  */
-export type ProtoBurnAttachment = Message<'models.ProtoBurnAttachment'> & {
+export type ProtoBurnAttachment = Message<"models.ProtoBurnAttachment"> & {
     /**
      * @generated from field: string key = 1;
      */

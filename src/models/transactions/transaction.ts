@@ -8,7 +8,7 @@ import {
 import BN from 'bn.js';
 import { floatStringToDna, hexToUint8Array, toHexString } from '../../utils';
 import sha3 from 'js-sha3';
-import { sender, sign } from '../../crypto';
+import { sender, senderPubKey, sign } from '../../crypto';
 import type { JsonTransaction } from '../json';
 import { StoreToIpfsAttachment } from './attachments/storeToIpfsAttachment';
 
@@ -204,6 +204,21 @@ export class Transaction {
       );
 
       return sender(data, this._signature, true);
+    } catch {
+      return null;
+    }
+  }
+
+  get senderPubKey() {
+    try {
+      if (!this._signature || this._signature.length === 0) return null;
+
+      const data = toBinary(
+        ProtoTransaction_DataSchema,
+        this._createProtoTxData(),
+      );
+
+      return toHexString(senderPubKey(data, this._signature), false);
     } catch {
       return null;
     }

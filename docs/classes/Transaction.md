@@ -94,7 +94,7 @@ Defined in: [models/transactions/transaction.ts:131](https://github.com/N3CR0M4N
 
 > **get** **gas**(): `number`
 
-Defined in: [models/transactions/transaction.ts:212](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L212)
+Defined in: [models/transactions/transaction.ts:227](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L227)
 
 ##### Returns
 
@@ -220,6 +220,20 @@ Defined in: [models/transactions/transaction.ts:197](https://github.com/N3CR0M4N
 
 ***
 
+### senderPubKey
+
+#### Get Signature
+
+> **get** **senderPubKey**(): `string` \| `null`
+
+Defined in: [models/transactions/transaction.ts:212](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L212)
+
+##### Returns
+
+`string` \| `null`
+
+***
+
 ### signature
 
 #### Get Signature
@@ -328,7 +342,7 @@ Defined in: [models/transactions/transaction.ts:139](https://github.com/N3CR0M4N
 
 > **fromBytes**(`bytes`): `Transaction`
 
-Defined in: [models/transactions/transaction.ts:247](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L247)
+Defined in: [models/transactions/transaction.ts:262](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L262)
 
 #### Parameters
 
@@ -346,7 +360,7 @@ Defined in: [models/transactions/transaction.ts:247](https://github.com/N3CR0M4N
 
 > **fromHex**(`hex`): `Transaction`
 
-Defined in: [models/transactions/transaction.ts:243](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L243)
+Defined in: [models/transactions/transaction.ts:258](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L258)
 
 #### Parameters
 
@@ -364,7 +378,7 @@ Defined in: [models/transactions/transaction.ts:243](https://github.com/N3CR0M4N
 
 > **fromJson**(`jsonTx`): `Transaction`
 
-Defined in: [models/transactions/transaction.ts:267](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L267)
+Defined in: [models/transactions/transaction.ts:282](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L282)
 
 #### Parameters
 
@@ -382,7 +396,7 @@ Defined in: [models/transactions/transaction.ts:267](https://github.com/N3CR0M4N
 
 > **sign**(`key`): `Transaction`
 
-Defined in: [models/transactions/transaction.ts:299](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L299)
+Defined in: [models/transactions/transaction.ts:314](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L314)
 
 #### Parameters
 
@@ -400,7 +414,7 @@ Defined in: [models/transactions/transaction.ts:299](https://github.com/N3CR0M4N
 
 > **toBytes**(): `Uint8Array`
 
-Defined in: [models/transactions/transaction.ts:290](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L290)
+Defined in: [models/transactions/transaction.ts:305](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L305)
 
 #### Returns
 
@@ -412,7 +426,7 @@ Defined in: [models/transactions/transaction.ts:290](https://github.com/N3CR0M4N
 
 > **toHex**(`withPrefix?`): `string`
 
-Defined in: [models/transactions/transaction.ts:308](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L308)
+Defined in: [models/transactions/transaction.ts:323](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L323)
 
 #### Parameters
 
@@ -430,7 +444,7 @@ Defined in: [models/transactions/transaction.ts:308](https://github.com/N3CR0M4N
 
 > `static` **fromBytes**(`bytes`): `Transaction`
 
-Defined in: [models/transactions/transaction.ts:239](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L239)
+Defined in: [models/transactions/transaction.ts:254](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L254)
 
 #### Parameters
 
@@ -448,7 +462,7 @@ Defined in: [models/transactions/transaction.ts:239](https://github.com/N3CR0M4N
 
 > `static` **fromHex**(`hex`): `Transaction`
 
-Defined in: [models/transactions/transaction.ts:235](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L235)
+Defined in: [models/transactions/transaction.ts:250](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/transactions/transaction.ts#L250)
 
 #### Parameters
 

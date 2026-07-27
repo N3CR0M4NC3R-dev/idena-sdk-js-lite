@@ -6,6 +6,7 @@
 
 ## Classes
 
+- [BlockBody](classes/BlockBody.md)
 - [CallContractAttachment](classes/CallContractAttachment.md)
 - [JsonTransaction](classes/JsonTransaction.md)
 - [StoreToIpfsAttachment](classes/StoreToIpfsAttachment.md)
@@ -25,6 +26,7 @@
 - [ProtoAdBurnKey](type-aliases/ProtoAdBurnKey.md)
 - [ProtoAdTarget](type-aliases/ProtoAdTarget.md)
 - [ProtoAdVotingParams](type-aliases/ProtoAdVotingParams.md)
+- [ProtoBlockBody](type-aliases/ProtoBlockBody.md)
 - [ProtoBurnAttachment](type-aliases/ProtoBurnAttachment.md)
 - [ProtoCallContractAttachment](type-aliases/ProtoCallContractAttachment.md)
 - [ProtoChangeProfileAttachment](type-aliases/ProtoChangeProfileAttachment.md)
@@ -59,6 +61,7 @@
 - [ProtoAdSchema](variables/ProtoAdSchema.md)
 - [ProtoAdTargetSchema](variables/ProtoAdTargetSchema.md)
 - [ProtoAdVotingParamsSchema](variables/ProtoAdVotingParamsSchema.md)
+- [ProtoBlockBodySchema](variables/ProtoBlockBodySchema.md)
 - [ProtoBurnAttachmentSchema](variables/ProtoBurnAttachmentSchema.md)
 - [ProtoCallContractAttachmentSchema](variables/ProtoCallContractAttachmentSchema.md)
 - [ProtoChangeProfileAttachmentSchema](variables/ProtoChangeProfileAttachmentSchema.md)
@@ -96,6 +99,7 @@
 - [privateKeyToPublicKey](functions/privateKeyToPublicKey.md)
 - [publicKeyToAddress](functions/publicKeyToAddress.md)
 - [sender](functions/sender.md)
+- [senderPubKey](functions/senderPubKey.md)
 - [sign](functions/sign.md)
 - [stripHexPrefix](functions/stripHexPrefix.md)
 - [toHexString](functions/toHexString.md)

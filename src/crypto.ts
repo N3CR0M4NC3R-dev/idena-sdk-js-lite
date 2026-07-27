@@ -37,19 +37,25 @@ export function privateKeyToAddress(
   return publicKeyToAddress(pubKey, withPrefix);
 }
 
-export function sender(
+export function senderPubKey(
   data: Uint8Array | number[],
   signature: Uint8Array | number[],
-  withPrefix = true,
 ) {
   const hash = sha3.keccak_256.array(data);
-  const pubKey = secp256k1.ecdsaRecover(
+  return secp256k1.ecdsaRecover(
     new Uint8Array(signature).slice(0, -1),
     Number(signature[signature.length - 1]),
     new Uint8Array(hash),
     false,
   );
+}
 
+export function sender(
+  data: Uint8Array | number[],
+  signature: Uint8Array | number[],
+  withPrefix = true,
+) {
+  const pubKey = senderPubKey(data, signature);
   return publicKeyToAddress(pubKey, withPrefix);
 }
 

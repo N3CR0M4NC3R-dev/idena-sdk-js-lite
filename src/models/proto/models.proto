@@ -19,6 +19,10 @@ message ProtoTransaction {
     bool useRlp = 3;
 }
 
+message ProtoBlockBody {
+    repeated ProtoTransaction transactions = 1;
+}
+
 message ProtoFlipPrivateKeys {
     repeated bytes keys = 1;
 }
