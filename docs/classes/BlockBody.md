@@ -6,7 +6,7 @@
 
 # Class: BlockBody
 
-Defined in: models/blocks/blockBody.ts:9
+Defined in: [models/blocks/blockBody.ts:9](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L9)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: models/blocks/blockBody.ts:9
 
 > **new BlockBody**(`init?`): `BlockBody`
 
-Defined in: models/blocks/blockBody.ts:12
+Defined in: [models/blocks/blockBody.ts:12](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L12)
 
 #### Parameters
 
@@ -34,7 +34,7 @@ Defined in: models/blocks/blockBody.ts:12
 
 > **get** **transactions**(): [`Transaction`](Transaction.md)[]
 
-Defined in: models/blocks/blockBody.ts:24
+Defined in: [models/blocks/blockBody.ts:24](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L24)
 
 ##### Returns
 
@@ -44,7 +44,7 @@ Defined in: models/blocks/blockBody.ts:24
 
 > **set** **transactions**(`transactions`): `void`
 
-Defined in: models/blocks/blockBody.ts:20
+Defined in: [models/blocks/blockBody.ts:20](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L20)
 
 ##### Parameters
 
@@ -62,7 +62,7 @@ Defined in: models/blocks/blockBody.ts:20
 
 > **fromBytes**(`bytes`): `BlockBody`
 
-Defined in: models/blocks/blockBody.ts:40
+Defined in: [models/blocks/blockBody.ts:40](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L40)
 
 #### Parameters
 
@@ -80,7 +80,7 @@ Defined in: models/blocks/blockBody.ts:40
 
 > **fromHex**(`hex`): `BlockBody`
 
-Defined in: models/blocks/blockBody.ts:36
+Defined in: [models/blocks/blockBody.ts:36](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L36)
 
 #### Parameters
 
@@ -98,7 +98,7 @@ Defined in: models/blocks/blockBody.ts:36
 
 > `static` **fromBytes**(`bytes`): `BlockBody`
 
-Defined in: models/blocks/blockBody.ts:32
+Defined in: [models/blocks/blockBody.ts:32](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L32)
 
 #### Parameters
 
@@ -116,7 +116,7 @@ Defined in: models/blocks/blockBody.ts:32
 
 > `static` **fromHex**(`hex`): `BlockBody`
 
-Defined in: models/blocks/blockBody.ts:28
+Defined in: [models/blocks/blockBody.ts:28](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/models/blocks/blockBody.ts#L28)
 
 #### Parameters
 
