@@ -8,7 +8,7 @@
 
 > **sign**(`data`, `key`): `Uint8Array`
 
-Defined in: [crypto.ts:62](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/crypto.ts#L62)
+Defined in: [crypto.ts:63](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/crypto.ts#L63)
 
 ## Parameters
 

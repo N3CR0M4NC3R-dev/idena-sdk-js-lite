@@ -8,7 +8,7 @@
 
 > **sender**(`data`, `signature`, `withPrefix?`): `string`
 
-Defined in: [crypto.ts:53](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/crypto.ts#L53)
+Defined in: [crypto.ts:54](https://github.com/N3CR0M4NC3R-dev/idena-sdk-js-lite/blob/master/src/crypto.ts#L54)
 
 ## Parameters
 

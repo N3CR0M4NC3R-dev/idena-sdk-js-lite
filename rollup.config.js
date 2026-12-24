@@ -1,5 +1,6 @@
 // @ts-check
 
+import { nodeResolve } from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import typescript2 from 'rollup-plugin-typescript2';
 import { dts } from 'rollup-plugin-dts';
@@ -33,49 +34,55 @@ function createOutputOptions(options) {
 
 const globalsOutput = {
   globals: {
-  '@bufbuild/protobuf': 'protobuf',
-  '@bufbuild/protobuf/codegenv2': 'codegenv2',
-  'bn.js': 'BN',
-  'decimal.js': 'Decimal',
-  'secp256k1': 'secp256k1',
-  'js-sha3': 'sha3',
-  }
-}
+    '@bufbuild/protobuf': 'protobuf',
+    '@bufbuild/protobuf/codegenv2': 'codegenv2',
+    'bn.js': 'BN',
+    'decimal.js': 'Decimal',
+  },
+};
+
+const external = Object.keys(globalsOutput.globals);
+
+const createTypescriptPlugin = () =>
+  typescript2({
+    include: ['src/**/*.ts', 'src/**/*.tsx'],
+    clean: true,
+    useTsconfigDeclarationDir: true,
+    tsconfig: './tsconfig.bundle.json',
+  });
 
 /**
  * @type {import('rollup').RollupOptions[]}
  */
-const options = [{
+const options = [
+  {
     input: './src/index.ts',
-    external: [
-      'js-sha3',
-      'bn.js',
-      'decimal.js',
-      'secp256k1',
-      '@bufbuild/protobuf',
-      '@bufbuild/protobuf/codegenv2',
-    ],
+    external: [...external, '@noble/curves/secp256k1', '@noble/hashes/sha3'],
     output: [
       createOutputOptions({
         file: './dist/index.js',
         format: 'commonjs',
-        ...globalsOutput,
       }),
       createOutputOptions({
         file: './dist/index.cjs',
         format: 'commonjs',
-        ...globalsOutput,
       }),
       createOutputOptions({
         file: './dist/index.mjs',
         format: 'esm',
-        ...globalsOutput,
       }),
       createOutputOptions({
         file: './dist/index.esm.js',
         format: 'esm',
-        ...globalsOutput,
       }),
+    ],
+    plugins: [createTypescriptPlugin()],
+  },
+  {
+    // The noble packages have no build that sets a global, so the UMD files include them.
+    input: './src/index.ts',
+    external,
+    output: [
       createOutputOptions({
         file: './dist/index.umd.js',
         format: 'umd',
@@ -88,14 +95,7 @@ const options = [{
         ...globalsOutput,
       }),
     ],
-    plugins: [
-      typescript2({
-        include: ["src/**/*.ts", "src/**/*.tsx"],
-        clean: true,
-        useTsconfigDeclarationDir: true,
-        tsconfig: './tsconfig.bundle.json',
-      }),
-    ],
+    plugins: [nodeResolve({ browser: true }), createTypescriptPlugin()],
   },
   {
     input: './types/index.d.ts',

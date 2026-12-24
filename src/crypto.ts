@@ -1,6 +1,6 @@
-import sha3 from 'js-sha3';
+import { secp256k1 } from '@noble/curves/secp256k1';
+import { keccak_256 } from '@noble/hashes/sha3';
 import { hexToUint8Array, toHexString } from './utils';
-import secp256k1 from 'secp256k1';
 
 function getKeyArray(key: Uint8Array | number[] | string): Uint8Array {
   return typeof key === 'string' ? hexToUint8Array(key) : new Uint8Array(key);
@@ -10,7 +10,7 @@ export function privateKeyToPublicKey(
   key: Uint8Array | number[] | string,
   withPrefix = false,
 ) {
-  const pubKey = secp256k1.publicKeyCreate(getKeyArray(key), false);
+  const pubKey = secp256k1.getPublicKey(getKeyArray(key), false);
   return toHexString(pubKey, withPrefix);
 }
 
@@ -19,7 +19,7 @@ export function publicKeyToAddress(
   withPrefix = true,
 ) {
   return toHexString(
-    sha3.keccak_256.array(getKeyArray(publicKey).slice(1)).slice(12),
+    keccak_256(getKeyArray(publicKey).slice(1)).slice(12),
     withPrefix,
   );
 }
@@ -32,7 +32,7 @@ export function privateKeyToAddress(
     return '0x0000000000000000000000000000000000000000';
   }
 
-  const pubKey = secp256k1.publicKeyCreate(getKeyArray(key), false);
+  const pubKey = secp256k1.getPublicKey(getKeyArray(key), false);
 
   return publicKeyToAddress(pubKey, withPrefix);
 }
@@ -41,13 +41,14 @@ export function senderPubKey(
   data: Uint8Array | number[],
   signature: Uint8Array | number[],
 ) {
-  const hash = sha3.keccak_256.array(data);
-  return secp256k1.ecdsaRecover(
+  // The 64-byte signature (r, s), then the recovery id.
+  return secp256k1.Signature.fromBytes(
     new Uint8Array(signature).slice(0, -1),
-    Number(signature[signature.length - 1]),
-    new Uint8Array(hash),
-    false,
-  );
+    'compact',
+  )
+    .addRecoveryBit(Number(signature[signature.length - 1]))
+    .recoverPublicKey(keccak_256(new Uint8Array(data)))
+    .toBytes(false);
 }
 
 export function sender(
@@ -63,11 +64,12 @@ export function sign(
   data: Uint8Array | number[],
   key: Uint8Array | number[] | string,
 ): Uint8Array {
-  const hash = sha3.keccak_256.array(data);
-  const { signature, recid } = secp256k1.ecdsaSign(
-    new Uint8Array(hash),
-    typeof key === 'string' ? hexToUint8Array(key) : new Uint8Array(key),
+  // Deterministic (RFC 6979) and low-S. The data is hashed here, with keccak.
+  const signature = secp256k1.sign(
+    keccak_256(new Uint8Array(data)),
+    getKeyArray(key),
+    { lowS: true, prehash: false },
   );
 
-  return new Uint8Array([...signature, recid]);
+  return new Uint8Array([...signature.toBytes('compact'), signature.recovery]);
 }

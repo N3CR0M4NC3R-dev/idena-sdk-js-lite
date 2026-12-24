@@ -50,9 +50,15 @@ describe('transaction', () => {
 
     expect(tx.signature).toStrictEqual(hexToUint8Array(nodeSignature));
     expect(tx.sender).toBe(__ADDRESS__);
+    expect(tx.senderPubKey).toBe(
+      '040b307e5cf2282f5acea38804f8649be1207373a77a27be2682a50cf371101781f4ac2d48e1e50d4bd7e11b8e2c589f0ded0fd9419710e99e744113bbec4175f5',
+    );
+    expect(tx.hash).toBe(
+      '4fe6c44dbe4f2cf507121a2d539810bb36ad2f9ade658e0d7ce2f08447743bd1',
+    );
   });
 
-  it.only('signature test 2', () => {
+  it('signature test 2', () => {
     const tx = new Transaction({
       epoch: 55,
       nonce: 10,
@@ -67,7 +73,7 @@ describe('transaction', () => {
     expect(tx.sender).toBe(__ADDRESS__);
   });
 
-  it.only('signature test 3', () => {
+  it('signature test 3', () => {
     const tx = new Transaction().fromHex(
       '0a290801100c180f2a09056bc75e2d6310000032082676179a205d70a03a010042090a0105120101120101',
     );
@@ -101,7 +107,7 @@ describe('transaction', () => {
 
     expect(tx2.gas).toBe(1229680);
 
-    const attachment = new StoreToIpfsAttachment({ size: 5 });
+    const attachment = new StoreToIpfsAttachment({ size: 987 });
 
     const tx3 = new Transaction({
       nonce: 1,

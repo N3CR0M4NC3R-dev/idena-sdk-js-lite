@@ -7,7 +7,7 @@ import {
 } from '../proto/models_pb';
 import BN from 'bn.js';
 import { floatStringToDna, hexToUint8Array, toHexString } from '../../utils';
-import sha3 from 'js-sha3';
+import { keccak_256 } from '@noble/hashes/sha3';
 import { sender, senderPubKey, sign } from '../../crypto';
 import type { JsonTransaction } from '../json';
 import { StoreToIpfsAttachment } from './attachments/storeToIpfsAttachment';
@@ -191,7 +191,7 @@ export class Transaction {
   }
 
   get hash() {
-    return Buffer.from(sha3.keccak_256.array(this.toBytes())).toString('hex');
+    return toHexString(keccak_256(this.toBytes()), false);
   }
 
   get sender() {
